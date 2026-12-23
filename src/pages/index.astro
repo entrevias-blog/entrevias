@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 
 const miradasPreview = [
@@ -29,7 +30,7 @@ const cardColors = ['yellow', 'green', 'terracotta'];
   </section>
 
   <section class="feature section" id="reciente">
-    {featuredPost?.data.cover && <img class="feature-image" src={featuredPost.data.cover.src} alt="" />}
+    {featuredPost?.data.cover && <Image class="feature-image" src={featuredPost.data.cover} alt="" widths={[640, 1080, 1600]} sizes="(max-width: 720px) max(86vw, 500px), 50vw" />}
     {!featuredPost?.data.cover && <div class="feature-image" aria-hidden="true"></div>}
     <div class="feature-copy">
       {featuredPost ? (
